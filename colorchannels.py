@@ -1,0 +1,23 @@
+import cv2 as cv
+import numpy as np
+# grey scale image has shape of 1
+image=cv.imread('./images/park.jpg')
+cv.imshow("images",image)
+b,g,r=cv.split(image)
+# cv.imshow("blue",b)
+# cv.imshow("green",g)
+# cv.imshow("red",r)
+print(image.shape)
+print(b.shape)
+print(g.shape)
+print(r.shape)
+blank=np.zeros(image.shape[:2],'uint8')
+blue=cv.merge([b,blank,blank])
+green=cv.merge([blank,g,blank])
+red=cv.merge([blank,blank,r])
+cv.imshow("blue",blue)
+cv.imshow("green",green)
+cv.imshow("red",red)
+merged=cv.merge([b,g,r])
+cv.imshow("Merged Image",merged)
+cv.waitKey(0)
